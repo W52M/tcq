@@ -1,0 +1,127 @@
+/* These documents also open directly from App Store product links. */
+:root {
+  --action: #94401b;
+  --measure: min(100% - 2 * var(--gutter), 1024px);
+  --gap: clamp(24px, 4vw, 56px);
+}
+header, footer {
+  width: min(100% - 2 * var(--gutter), 1400px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: .95rem;
+}
+header {
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+nav { display: flex; gap: clamp(18px, 3vw, 40px); }
+nav a, footer a { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+nav a { color: var(--muted); position: relative; }
+nav a[aria-current] { color: var(--ink); font-weight: 600; }
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  bottom: 0;
+  width: 100%;
+  background: currentColor;
+}
+main { width: var(--measure); margin: 0 auto; }
+.intro { padding-block: clamp(50px, 7vw, 100px) clamp(32px, 4vw, 58px); }
+.intro p { color: var(--action); font-weight: 550; font-size: 1rem; }
+.intro span { font-weight: 450; margin-left: .7em; padding-left: .8em; border-left: 1px solid var(--line); }
+h1 { font-size: clamp(2.5rem, 5vw, 4.75rem); letter-spacing: -.045em; line-height: 1.16; margin-top: 14px; }
+h2 { font-size: clamp(1.32rem, 2.1vw, 1.8rem); line-height: 1.4; letter-spacing: -.03em; }
+.contact, .lead { margin-bottom: clamp(36px, 5vw, 68px); }
+.contact {
+  padding: clamp(22px, 3.5vw, 44px);
+  background: linear-gradient(110deg, #f8ebdb, #faefe4 62%, #f3e4d5);
+  border-radius: 24px;
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  justify-content: space-between;
+}
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: white;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: background .2s;
+}
+.contact p { max-width: 35em; margin-top: 8px; font-size: .97rem; line-height: 1.7; color: #5e4739; }
+.lead { max-width: 35em; font-size: clamp(1.12rem, 2vw, 1.56rem); line-height: 1.7; }
+.date { font-size: .88rem; color: var(--muted); margin-top: 1.5rem; }
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--gap);
+  padding-block: var(--gap);
+  border-top: 1px solid var(--line);
+}
+section p, dd { font-size: clamp(1rem, 1.35vw, 1.12rem); color: #454749; line-height: 1.95; }
+section p + p, dd + dt { margin-top: 1em; }
+section a { color: var(--action); text-decoration: underline; text-underline-offset: .2em; }
+dl, dd { margin: 0; }
+dl { margin-bottom: 1.25rem; }
+dt { font-size: 1.1rem; font-weight: 600; margin-bottom: .35rem; }
+details + details { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  list-style: none;
+  cursor: pointer;
+  font-size: clamp(1.06rem, 1.58vw, 1.32rem);
+  font-weight: 550;
+  line-height: 1.55;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  width: 17px;
+  height: 17px;
+  flex: none;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+details[open] summary::after { background-size: 100% 2px, 0 0; }
+details[open] summary { color: var(--action); }
+details p { padding-block: 8px; }
+footer {
+  margin-top: var(--gap);
+  padding-block: 20px max(24px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+footer a:last-child { margin-left: auto; }
+@media (hover: hover) {
+  nav a:hover, footer a:hover, summary:hover { color: var(--action); }
+  .contact a:hover { background: var(--action); }
+}
+@media (max-width: 760px) {
+  section { grid-template-columns: 100%; gap: 18px; }
+  .contact { flex-direction: column; gap: 18px; align-items: start; }
+  .contact a { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  section p, dd { line-height: 1.85; }
+}
+@media (max-width: 550px) {
+  header { flex-wrap: wrap; gap: 8px; padding-bottom: 10px; }
+  nav { width: 100%; justify-content: space-between; }
+  .intro { padding-top: 34px; }
+  footer { flex-wrap: wrap; font-size: .87rem; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .contact a, .brand img { transition: none; }
+}
